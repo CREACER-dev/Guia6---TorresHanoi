@@ -6,13 +6,6 @@ public class front extends javax.swing.JFrame {
 
     public front() {
         initComponents();
-        Pila<String> prueba = new Pila<>();
-        prueba.push("Cristian");
-        prueba.push("Eduardo");
-        prueba.push("Lopez");
-        System.out.println(prueba.size());
-        System.out.println(prueba.isEmpty());
-        System.out.println(prueba.peek());
     }
 
     @SuppressWarnings("unchecked")
