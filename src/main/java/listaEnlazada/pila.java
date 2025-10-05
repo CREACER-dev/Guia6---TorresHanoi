@@ -1,39 +1,34 @@
 package listaEnlazada;
 
-public class pila<T> {
+public class Pila<T> {
     
-    private Nodo<T> cima;   //Refenrecia al nodo en la cima
-    private int tamanio;    //Contador de elementos en la pila
+    private Nodo<T> cima;   // Es una referencia del primer nodo
+    private int tamanio;    // Es el tamaño de la pila
     
-    public pila() {
+    public Pila() {
         this.cima = null;
         this.tamanio = 0;
     }
     
-    // Insertar un elemento en primer lugar
-    public void push(T valor) {
-        Nodo<T> nuevo = new Nodo<>(valor);
-        nuevo.enlace = cima;
-        cima = nuevo;
+    public void push(T dato){
+        Nodo<T> temp = new Nodo<>(dato);
+        temp.referencia = cima;
+        cima = temp;
         tamanio ++;
     }
     
-    // Quitar y devolver el elemento en la cima
-    public T pop() {
+    public T peek() {
         if (isEmpty()) {
-            throw new RuntimeException("Underflow: La pila está vacía");
+            throw new RuntimeException("Underflow: La pila está vacía.");
         }
-        T dato = cima.dato;
-        cima = cima.enlace;
-        tamanio --;
-        return dato;
+        return cima.dato;
     }
     
-    private boolean isEmpty(){
+    public boolean isEmpty() {
         return (cima == null);
     }
     
-    private int size(){
+    public int size(){
         return tamanio;
     }
 }
