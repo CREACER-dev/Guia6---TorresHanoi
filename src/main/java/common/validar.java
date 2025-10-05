@@ -7,7 +7,7 @@ public class validar {
     }
 
     public static boolean valorEnIntervalo(int limInferior, int limSuperior, int dato) {
-        return (dato >= limInferior || dato <= limSuperior);
+        return (dato >= limInferior && dato <= limSuperior);
     }
 
     public static boolean siValorEsEntero(String dato) {

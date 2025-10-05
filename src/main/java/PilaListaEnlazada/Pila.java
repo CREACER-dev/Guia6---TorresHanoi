@@ -1,4 +1,4 @@
-package listaEnlazada;
+package PilaListaEnlazada;
 
 public class Pila<T> {
 

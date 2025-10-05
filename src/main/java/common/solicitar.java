@@ -14,17 +14,23 @@ public class solicitar {
     }
 
     public static int datoInteger(JPanel jPanel1, String mensaje, String titulo) {
-        int aux = Integer.MIN_VALUE;
+        int aux;
         while (true) {
+            aux = Integer.MIN_VALUE;
             try {
                 String temp = JOptionPane.showInputDialog(jPanel1, mensaje, titulo, JOptionPane.QUESTION_MESSAGE);
-                if (temp != null) {
-                    return Integer.parseInt(temp);
-                } else {
+                if (temp == null) {
                     break;
                 }
+                aux = Integer.parseInt(temp);
+                if (!validar.valorEnIntervalo(3, 10, aux)) {
+                    throw new IllegalArgumentException("El número está fuera de rango\nDebe estar entre 3 y 10");
+                }
+                break;
             } catch (NumberFormatException ex) {
                 mostrar.error(jPanel1, "El dato ingresado no es numérico.");
+            } catch (IllegalArgumentException ex) {
+                mostrar.error(jPanel1, ex.getMessage());
             }
         }
         return aux;
