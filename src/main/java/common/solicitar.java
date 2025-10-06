@@ -23,8 +23,8 @@ public class solicitar {
                     break;
                 }
                 aux = Integer.parseInt(temp);
-                if (!validar.valorEnIntervalo(3, 10, aux)) {
-                    throw new IllegalArgumentException("El número está fuera de rango\nDebe estar entre 3 y 10");
+                if (!validar.valorEnIntervalo(3, 5, aux)) {
+                    throw new IllegalArgumentException("El número está fuera de rango\nDebe estar entre 3 y 5");
                 }
                 break;
             } catch (NumberFormatException ex) {
@@ -37,7 +37,7 @@ public class solicitar {
     }
 
     public static String datoOption(JPanel jPanel1, String mensaje, String[] options) {
-        int select = JOptionPane.showOptionDialog(jPanel1, mensaje, "Seleccione", JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, options[options.length - 1]);
+        int select = JOptionPane.showOptionDialog(jPanel1, mensaje, "Congratulations", JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, options[options.length - 1]);
         return (select < 0 ? null : options[select]);
     }
 

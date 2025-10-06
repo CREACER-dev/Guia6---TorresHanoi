@@ -1,4 +1,4 @@
-package PilaListaEnlazada;
+package PilaEnlazada;
 
 public class Nodo<T> {
     

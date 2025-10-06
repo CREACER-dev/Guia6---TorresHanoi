@@ -1,32 +1,61 @@
 package FrontEnd;
 
-import BackEnd.Juego;
+import BackEnd.*;
+import PilaEnlazada.Pila;
+import common.*;
+import java.util.ArrayList;
 
 public class front extends javax.swing.JFrame {
-    
+
     private Juego TorreHanoi;
     private basePilas BasePilas;
-    private Pila pilaA;
-    private Pila pilaB;
-    private Pila pilaC;
+    private PilaFront pilaA;
+    private PilaFront pilaB;
+    private PilaFront pilaC;
+    private ArrayList<Pila> pilas;
 
     public front() {
         initComponents();
         initMyComponents();
         jPanelBasePilas.add(BasePilas);
-        jPanelPila1.add(pilaA);
-        jPanelPila2.add(pilaB);
-        jPanelPila3.add(pilaC);
+        jPanelPilaA.add(pilaA);
+        jPanelPilaB.add(pilaB);
+        jPanelPilaC.add(pilaC);
     }
-    
-    private void initMyComponents(){
+
+    private void initMyComponents() {
         TorreHanoi = new Juego(jPanel1);
         BasePilas = new basePilas();
-        pilaA = new Pila(jLabelTittle);
-        pilaB = new Pila(jLabelTittle);
-        pilaC = new Pila(jLabelTittle);
+        pilaA = new PilaFront(TorreHanoi.getColors(), TorreHanoi.getDiscosDeJuego(), TorreHanoi.getPilaA());
+        pilaB = new PilaFront(TorreHanoi.getColors(), TorreHanoi.getDiscosDeJuego(), TorreHanoi.getPilaB());
+        pilaC = new PilaFront(TorreHanoi.getColors(), TorreHanoi.getDiscosDeJuego(), TorreHanoi.getPilaC());
+        jLabelTittle.setText("Movimientos: " + Integer.toString(TorreHanoi.getMovimientos()));
+        jLabelFooter.setText("Bienvenido");
+        TorreHanoi.resetJLabelFooter(jLabelFooter);
     }
-    
+
+    private void repaintComponent() {
+        jPanelPilaA.repaint();
+        jPanelPilaB.repaint();
+        jPanelPilaC.repaint();
+    }
+
+    private Pila validarSiHayClicked() {
+        pilas = new ArrayList<>();
+        pilas.add(TorreHanoi.getPilaA());
+        pilas.add(TorreHanoi.getPilaB());
+        pilas.add(TorreHanoi.getPilaC());
+        for (Pila pilaTemp : pilas) {
+            if (pilaTemp.isEmpty()) {
+                continue;
+            }
+            if (((Disco) pilaTemp.peek()).getState() == "mouseClicked") {
+                return pilaTemp;
+            }
+        }
+        return null;
+    }
+
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -36,54 +65,89 @@ public class front extends javax.swing.JFrame {
         jLabelTittle = new javax.swing.JLabel();
         jPanel3 = new javax.swing.JPanel();
         jPanelPilas = new javax.swing.JPanel();
-        jPanelPila1 = new javax.swing.JPanel();
-        jPanelPila2 = new javax.swing.JPanel();
-        jPanelPila3 = new javax.swing.JPanel();
+        jPanelPilaA = new javax.swing.JPanel();
+        jPanelPilaB = new javax.swing.JPanel();
+        jPanelPilaC = new javax.swing.JPanel();
         jPanelBasePilas = new javax.swing.JPanel();
         jPanel4 = new javax.swing.JPanel();
-        jButton1 = new javax.swing.JButton();
+        jLabelFooter = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBounds(new java.awt.Rectangle(0, 34, 400, 300));
         setMinimumSize(new java.awt.Dimension(400, 300));
 
+        jPanel1.addComponentListener(new java.awt.event.ComponentAdapter() {
+            public void componentResized(java.awt.event.ComponentEvent evt) {
+                jPanel1ComponentResized(evt);
+            }
+        });
+
         jPanel2.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
 
+        jLabelTittle.setFont(new java.awt.Font("Poppins", 1, 18)); // NOI18N
         jLabelTittle.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabelTittle.setText("jLabel1");
+        jLabelTittle.setText("jLabel");
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jLabelTittle, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addContainerGap())
+            .addComponent(jLabelTittle, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jLabelTittle, javax.swing.GroupLayout.DEFAULT_SIZE, 22, Short.MAX_VALUE)
-                .addContainerGap())
+            .addComponent(jLabelTittle, javax.swing.GroupLayout.DEFAULT_SIZE, 34, Short.MAX_VALUE)
         );
 
+        jPanel3.setBackground(new java.awt.Color(0, 0, 0));
         jPanel3.setLayout(new java.awt.BorderLayout());
 
         jPanelPilas.setLayout(new java.awt.GridLayout(1, 0));
 
-        jPanelPila1.setBackground(new java.awt.Color(51, 51, 255));
-        jPanelPila1.setLayout(new java.awt.BorderLayout());
-        jPanelPilas.add(jPanelPila1);
+        jPanelPilaA.setBackground(new java.awt.Color(51, 51, 255));
+        jPanelPilaA.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jPanelPilaAMouseClicked(evt);
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                jPanelPilaAMouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                jPanelPilaAMouseExited(evt);
+            }
+        });
+        jPanelPilaA.setLayout(new java.awt.BorderLayout());
+        jPanelPilas.add(jPanelPilaA);
 
-        jPanelPila2.setBackground(new java.awt.Color(255, 51, 51));
-        jPanelPila2.setLayout(new java.awt.BorderLayout());
-        jPanelPilas.add(jPanelPila2);
+        jPanelPilaB.setBackground(new java.awt.Color(255, 51, 51));
+        jPanelPilaB.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jPanelPilaBMouseClicked(evt);
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                jPanelPilaBMouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                jPanelPilaBMouseExited(evt);
+            }
+        });
+        jPanelPilaB.setLayout(new java.awt.BorderLayout());
+        jPanelPilas.add(jPanelPilaB);
 
-        jPanelPila3.setBackground(new java.awt.Color(102, 255, 102));
-        jPanelPila3.setLayout(new java.awt.BorderLayout());
-        jPanelPilas.add(jPanelPila3);
+        jPanelPilaC.setBackground(new java.awt.Color(102, 255, 102));
+        jPanelPilaC.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jPanelPilaCMouseClicked(evt);
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                jPanelPilaCMouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                jPanelPilaCMouseExited(evt);
+            }
+        });
+        jPanelPilaC.setLayout(new java.awt.BorderLayout());
+        jPanelPilas.add(jPanelPilaC);
 
         jPanel3.add(jPanelPilas, java.awt.BorderLayout.CENTER);
 
@@ -92,32 +156,19 @@ public class front extends javax.swing.JFrame {
         jPanelBasePilas.setLayout(new java.awt.BorderLayout());
         jPanel3.add(jPanelBasePilas, java.awt.BorderLayout.PAGE_END);
 
-        jButton1.setText("jButton1");
-        jButton1.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton1ActionPerformed(evt);
-            }
-        });
+        jLabelFooter.setFont(new java.awt.Font("Poppins", 0, 16)); // NOI18N
+        jLabelFooter.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabelFooter.setText("jLabel1");
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
         jPanel4.setLayout(jPanel4Layout);
         jPanel4Layout.setHorizontalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 0, Short.MAX_VALUE)
-            .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(jPanel4Layout.createSequentialGroup()
-                    .addGap(0, 0, Short.MAX_VALUE)
-                    .addComponent(jButton1)
-                    .addGap(0, 0, Short.MAX_VALUE)))
+            .addComponent(jLabelFooter, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         jPanel4Layout.setVerticalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 34, Short.MAX_VALUE)
-            .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(jPanel4Layout.createSequentialGroup()
-                    .addGap(0, 0, Short.MAX_VALUE)
-                    .addComponent(jButton1)
-                    .addGap(0, 0, Short.MAX_VALUE)))
+            .addComponent(jLabelFooter, javax.swing.GroupLayout.DEFAULT_SIZE, 34, Short.MAX_VALUE)
         );
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -158,9 +209,133 @@ public class front extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        
-    }//GEN-LAST:event_jButton1ActionPerformed
+    private void jPanelPilaAMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jPanelPilaAMouseEntered
+        if (!TorreHanoi.getPilaA().isEmpty() && !((Disco) TorreHanoi.getPilaA().peek()).getState().equals("mouseClicked")) {
+            TorreHanoi.getPilaA().peek().setState("mouseEntered");
+            repaintComponent();
+        }
+    }//GEN-LAST:event_jPanelPilaAMouseEntered
+
+    private void jPanelPilaAMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jPanelPilaAMouseExited
+        if (!TorreHanoi.getPilaA().isEmpty() && !((Disco) TorreHanoi.getPilaA().peek()).getState().equals("mouseClicked")) {
+            TorreHanoi.getPilaA().peek().setState("mouseExited");
+            repaintComponent();
+        }
+    }//GEN-LAST:event_jPanelPilaAMouseExited
+
+    private void jPanelPilaAMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jPanelPilaAMouseClicked
+        Pila pilaTemp = validarSiHayClicked();
+        try {
+            if (!TorreHanoi.getPilaA().isEmpty()) {
+                if (pilaTemp == null) {
+                    // Subir disco
+                    TorreHanoi.getPilaA().peek().setState("mouseClicked");
+                } else if (pilaTemp == TorreHanoi.getPilaA()) {
+                    // Bajar disco
+                    TorreHanoi.getPilaA().peek().setState("mouseEntered");
+                } else {
+                    // Mover disco
+                    ((Disco) TorreHanoi.getPilaA().peek()).setState("mouseExited");
+                    TorreHanoi.mover(pilaTemp, TorreHanoi.getPilaA(), jLabelFooter);
+                    ((Disco) TorreHanoi.getPilaA().peek()).setState("mouseEntered");
+                }
+            } else {
+                TorreHanoi.mover(pilaTemp, TorreHanoi.getPilaA(), jLabelFooter);
+                ((Disco) TorreHanoi.getPilaA().peek()).setState("mouseEntered");
+            }
+        } catch (NullPointerException ex) {
+            System.out.println(ex);
+        }
+        jLabelTittle.setText("Movimientos: " + Integer.toString(TorreHanoi.getMovimientos()));
+        repaintComponent();
+    }//GEN-LAST:event_jPanelPilaAMouseClicked
+
+    private void jPanelPilaBMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jPanelPilaBMouseEntered
+        if (!TorreHanoi.getPilaB().isEmpty() && !((Disco) TorreHanoi.getPilaB().peek()).getState().equals("mouseClicked")) {
+            TorreHanoi.getPilaB().peek().setState("mouseEntered");
+            repaintComponent();
+        }
+    }//GEN-LAST:event_jPanelPilaBMouseEntered
+
+    private void jPanelPilaBMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jPanelPilaBMouseExited
+        if (!TorreHanoi.getPilaB().isEmpty() && !((Disco) TorreHanoi.getPilaB().peek()).getState().equals("mouseClicked")) {
+            TorreHanoi.getPilaB().peek().setState("mouseExited");
+            repaintComponent();
+        }
+    }//GEN-LAST:event_jPanelPilaBMouseExited
+
+    private void jPanelPilaBMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jPanelPilaBMouseClicked
+        Pila pilaTemp = validarSiHayClicked();
+        try {
+            if (!TorreHanoi.getPilaB().isEmpty()) {
+                if (pilaTemp == null) {
+                    // Subir disco
+                    TorreHanoi.getPilaB().peek().setState("mouseClicked");
+                } else if (pilaTemp == TorreHanoi.getPilaB()) {
+                    // Bajar disco
+                    TorreHanoi.getPilaB().peek().setState("mouseEntered");
+                } else {
+                    // Mover disco
+                    ((Disco) TorreHanoi.getPilaB().peek()).setState("mouseExited");
+                    TorreHanoi.mover(pilaTemp, TorreHanoi.getPilaB(), jLabelFooter);
+                    ((Disco) TorreHanoi.getPilaB().peek()).setState("mouseEntered");
+                }
+            } else {
+                TorreHanoi.mover(pilaTemp, TorreHanoi.getPilaB(), jLabelFooter);
+                ((Disco) TorreHanoi.getPilaB().peek()).setState("mouseEntered");
+            }
+        } catch (NullPointerException ex) {
+            System.out.println(ex);
+        }
+        jLabelTittle.setText("Movimientos: " + Integer.toString(TorreHanoi.getMovimientos()));
+        repaintComponent();
+    }//GEN-LAST:event_jPanelPilaBMouseClicked
+
+    private void jPanelPilaCMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jPanelPilaCMouseEntered
+        if (!TorreHanoi.getPilaC().isEmpty() && !((Disco) TorreHanoi.getPilaC().peek()).getState().equals("mouseClicked")) {
+            TorreHanoi.getPilaC().peek().setState("mouseEntered");
+            repaintComponent();
+        }
+    }//GEN-LAST:event_jPanelPilaCMouseEntered
+
+    private void jPanelPilaCMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jPanelPilaCMouseExited
+        if (!TorreHanoi.getPilaC().isEmpty() && !((Disco) TorreHanoi.getPilaC().peek()).getState().equals("mouseClicked")) {
+            TorreHanoi.getPilaC().peek().setState("mouseExited");
+            repaintComponent();
+        }
+    }//GEN-LAST:event_jPanelPilaCMouseExited
+
+    private void jPanelPilaCMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jPanelPilaCMouseClicked
+        Pila pilaTemp = validarSiHayClicked();
+        try {
+            if (!TorreHanoi.getPilaC().isEmpty()) {
+                if (pilaTemp == null) {
+                    // Subir disco
+                    TorreHanoi.getPilaC().peek().setState("mouseClicked");
+                } else if (pilaTemp == TorreHanoi.getPilaC()) {
+                    // Bajar disco
+                    TorreHanoi.getPilaC().peek().setState("mouseEntered");
+                } else {
+                    // Mover disco
+                    ((Disco) TorreHanoi.getPilaC().peek()).setState("mouseExited");
+                    TorreHanoi.mover(pilaTemp, TorreHanoi.getPilaC(), jLabelFooter);
+                    ((Disco) TorreHanoi.getPilaC().peek()).setState("mouseEntered");
+                }
+            } else {
+                TorreHanoi.mover(pilaTemp, TorreHanoi.getPilaC(), jLabelFooter);
+                ((Disco) TorreHanoi.getPilaC().peek()).setState("mouseEntered");
+            }
+        } catch (NullPointerException ex) {
+            System.out.println(ex);
+        }
+        jLabelTittle.setText("Movimientos: " + Integer.toString(TorreHanoi.getMovimientos()));
+        repaintComponent();
+    }//GEN-LAST:event_jPanelPilaCMouseClicked
+
+    private void jPanel1ComponentResized(java.awt.event.ComponentEvent evt) {//GEN-FIRST:event_jPanel1ComponentResized
+        size.setWidth(jPanelPilaA.getWidth());
+        size.setHeight(jPanelPilaA.getHeight());
+    }//GEN-LAST:event_jPanel1ComponentResized
 
     public static void main(String args[]) {
         /* Set the Nimbus look and feel */
@@ -195,16 +370,16 @@ public class front extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
+    private javax.swing.JLabel jLabelFooter;
     private javax.swing.JLabel jLabelTittle;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
     private javax.swing.JPanel jPanelBasePilas;
-    private javax.swing.JPanel jPanelPila1;
-    private javax.swing.JPanel jPanelPila2;
-    private javax.swing.JPanel jPanelPila3;
+    private javax.swing.JPanel jPanelPilaA;
+    private javax.swing.JPanel jPanelPilaB;
+    private javax.swing.JPanel jPanelPilaC;
     private javax.swing.JPanel jPanelPilas;
     // End of variables declaration//GEN-END:variables
 }
