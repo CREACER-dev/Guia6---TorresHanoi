@@ -248,6 +248,7 @@ public class front extends javax.swing.JFrame {
         }
         jLabelTittle.setText("Movimientos: " + Integer.toString(TorreHanoi.getMovimientos()));
         repaintComponent();
+        TorreHanoi.validarVictoria(jLabelFooter);
     }//GEN-LAST:event_jPanelPilaAMouseClicked
 
     private void jPanelPilaBMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jPanelPilaBMouseEntered
@@ -289,6 +290,7 @@ public class front extends javax.swing.JFrame {
         }
         jLabelTittle.setText("Movimientos: " + Integer.toString(TorreHanoi.getMovimientos()));
         repaintComponent();
+        TorreHanoi.validarVictoria(jLabelFooter);
     }//GEN-LAST:event_jPanelPilaBMouseClicked
 
     private void jPanelPilaCMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jPanelPilaCMouseEntered
@@ -330,6 +332,7 @@ public class front extends javax.swing.JFrame {
         }
         jLabelTittle.setText("Movimientos: " + Integer.toString(TorreHanoi.getMovimientos()));
         repaintComponent();
+        TorreHanoi.validarVictoria(jLabelFooter);
     }//GEN-LAST:event_jPanelPilaCMouseClicked
 
     private void jPanel1ComponentResized(java.awt.event.ComponentEvent evt) {//GEN-FIRST:event_jPanel1ComponentResized

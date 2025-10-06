@@ -61,7 +61,6 @@ public class Juego {
             destino.push(origen.pop());
             movimientos++;
             jLabel.setText("");
-            validarVictoria(jLabel);
         } else {
             jLabel.setText("Movimiento no válido");
         }
