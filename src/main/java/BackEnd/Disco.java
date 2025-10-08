@@ -1,7 +1,6 @@
 package BackEnd;
 
 import java.awt.Color;
-import common.size;
 
 public class Disco {
 

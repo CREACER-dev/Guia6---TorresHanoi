@@ -17,10 +17,7 @@ public class front extends javax.swing.JFrame {
     public front() {
         initComponents();
         initMyComponents();
-        jPanelBasePilas.add(BasePilas);
-        jPanelPilaA.add(pilaA);
-        jPanelPilaB.add(pilaB);
-        jPanelPilaC.add(pilaC);
+        
     }
 
     private void initMyComponents() {
@@ -32,6 +29,10 @@ public class front extends javax.swing.JFrame {
         jLabelTittle.setText("Movimientos: " + Integer.toString(TorreHanoi.getMovimientos()));
         jLabelFooter.setText("Bienvenido");
         TorreHanoi.resetJLabelFooter(jLabelFooter);
+        jPanelBasePilas.add(BasePilas);
+        jPanelPilaA.add(pilaA);
+        jPanelPilaB.add(pilaB);
+        jPanelPilaC.add(pilaC);
     }
 
     private void repaintComponent() {
